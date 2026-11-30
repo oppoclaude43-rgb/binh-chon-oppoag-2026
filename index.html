@@ -26,8 +26,12 @@
   .sub { color: var(--muted); margin: 0; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 16px; }
   label { font-weight: 600; display: block; margin-bottom: 8px; }
-  input[type=text] { width: 100%; font-size: 22px; letter-spacing: .25em; text-transform: uppercase; text-align: center; padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
-  input[type=text]:focus { outline: none; border-color: var(--accent); }
+  .field { margin-top: 14px; }
+  .field:first-child { margin-top: 0; }
+  input.in { width: 100%; font-size: 18px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+  input.in:focus { outline: none; border-color: var(--accent); }
+  .note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  .opt .nm { font-size: 17px; }
   .btn { display: block; width: 100%; border: 0; border-radius: 10px; padding: 14px 16px; font-size: 17px; font-weight: 700; background: var(--accent); color: var(--accent-ink); cursor: pointer; margin-top: 14px; }
   .btn:disabled { opacity: .45; cursor: not-allowed; }
   .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
@@ -76,10 +80,16 @@
 
   <!-- Bước 1: nhập mã -->
   <section id="stepLogin">
-    <form class="card" id="loginForm" autocomplete="off">
-      <label for="code">Mã bầu của bạn</label>
-      <input id="code" type="text" inputmode="text" maxlength="12" placeholder="VD: K7M2QX" autocapitalize="characters" spellcheck="false">
-      <button class="btn" id="loginBtn" type="submit">Vào bình chọn</button>
+    <form class="card" id="loginForm">
+      <div class="field">
+        <label for="msnv">Mã số nhân viên (MSNV)</label>
+        <input class="in" id="msnv" type="text" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="Nhập MSNV">
+      </div>
+      <div class="field">
+        <label for="pw">Mật khẩu</label>
+        <input class="in" id="pw" type="password" autocomplete="current-password" placeholder="Lần đầu: 123456">
+      </div>
+      <button class="btn" id="loginBtn" type="submit">Đăng nhập</button>
       <div class="msg" id="loginMsg" hidden></div>
     </form>
     <div class="card">
@@ -89,6 +99,24 @@
         <li>Phiếu được bảo mật. Không ai được ép hay nhắc bạn bầu cho ai.</li>
       </ul>
     </div>
+  </section>
+
+  <!-- Bước 1b: đổi mật khẩu lần đầu -->
+  <section id="stepPw" hidden>
+    <form class="card" id="pwForm">
+      <h2 style="margin-top:0">Đổi mật khẩu</h2>
+      <p class="note" style="margin-bottom:14px">Xin chào <b id="pwWho"></b>. Đây là lần đăng nhập đầu tiên, bạn cần đổi mật khẩu để không ai bầu thay được bạn.</p>
+      <div class="field">
+        <label for="pw1">Mật khẩu mới (ít nhất 6 ký tự)</label>
+        <input class="in" id="pw1" type="password" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="pw2">Nhập lại mật khẩu mới</label>
+        <input class="in" id="pw2" type="password" autocomplete="new-password">
+      </div>
+      <button class="btn" id="pwBtn" type="submit">Lưu và vào bình chọn</button>
+      <div class="msg" id="pwMsg" hidden></div>
+    </form>
   </section>
 
   <!-- Bước 2: chọn -->
@@ -130,7 +158,7 @@
   var API = (window.VOTE_API_URL || '').trim();
   var DEMO = !API || /[?&]demo=1/.test(location.search);
   var $ = function (id) { return document.getElementById(id); };
-  var state = { code: '', cats: [], picks: {}, need: 1 };
+  var state = { token: '', cats: [], picks: {}, need: 1 };
 
   if (DEMO) $('demoBanner').hidden = false;
 
@@ -139,12 +167,14 @@
     var cats = ['Best Seller', 'Chiến binh Reno', 'Ngôi sao tăng trưởng', 'Tân binh xuất sắc'];
     return new Promise(function (res) {
       setTimeout(function () {
+        var ballot = { ok: true, token: 'demo', name: 'Người dùng thử', team: 'Team A', categories: cats.map(function (c, i) {
+          return { name: c, nominees: teams.slice(1).map(function (t, j) { return { name: 'Đề cử ' + (i + 1) + '.' + (j + 1), team: t }; }) };
+        }) };
         if (p.action === 'login') {
-          if (p.code !== 'DEMO01') return res({ ok: false, error: 'Mã bầu không đúng. (Demo: dùng mã DEMO01)' });
-          res({ ok: true, name: 'Người dùng thử', team: 'Team A', picks: 1, categories: cats.map(function (c, i) {
-            return { name: c, nominees: teams.slice(1).map(function (t, j) { return { name: 'Đề cử ' + (i + 1) + '.' + (j + 1), team: t }; }) };
-          }) });
-        } else res({ ok: true });
+          if (String(p.msnv).toUpperCase() !== 'DEMO' || p.password !== '123456') return res({ ok: false, error: 'MSNV hoặc mật khẩu không đúng. (Demo: MSNV DEMO, mật khẩu 123456)' });
+          res({ ok: true, token: 'demo', mustChange: true, name: 'Người dùng thử', team: 'Team A' });
+        } else if (p.action === 'changePassword') res(ballot);
+        else res({ ok: true });
       }, 400);
     });
   }
@@ -165,20 +195,48 @@
 
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var code = $('code').value.replace(/\s+/g, '').toUpperCase();
-    if (!code) return show($('loginMsg'), 'Vui lòng nhập mã bầu.');
+    var msnv = $('msnv').value.replace(/\s+/g, '').toUpperCase();
+    var pw = $('pw').value;
+    if (!msnv || !pw) return show($('loginMsg'), 'Vui lòng nhập MSNV và mật khẩu.');
     $('loginBtn').disabled = true; $('loginBtn').textContent = 'Đang kiểm tra…'; show($('loginMsg'), '');
-    api({ action: 'login', code: code }).then(function (r) {
-      $('loginBtn').disabled = false; $('loginBtn').textContent = 'Vào bình chọn';
+    api({ action: 'login', msnv: msnv, password: pw }).then(function (r) {
+      $('loginBtn').disabled = false; $('loginBtn').textContent = 'Đăng nhập';
       if (!r.ok) return show($('loginMsg'), r.error);
-      state.code = code; state.need = r.picks || 1;
-      state.cats = r.categories.map(function (c) { return { name: c.name, nominees: shuffle(c.nominees.slice()) }; });
-      state.cats.forEach(function (c) { state.picks[c.name] = []; });
-      $('who').textContent = r.name; $('whoTeam').textContent = r.team;
-      $('stepLogin').hidden = true; $('stepVote').hidden = false; $('bar').hidden = false;
-      render(); window.scrollTo(0, 0);
+      state.token = r.token; $('pw').value = '';
+      $('stepLogin').hidden = true;
+      if (r.mustChange) { $('pwWho').textContent = r.name; $('stepPw').hidden = false; $('pw1').focus(); return; }
+      startVote(r);
     });
   });
+
+  $('pwForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = $('pw1').value, b = $('pw2').value;
+    if (a.length < 6) return show($('pwMsg'), 'Mật khẩu mới phải có ít nhất 6 ký tự.');
+    if (a === '123456') return show($('pwMsg'), 'Mật khẩu mới phải khác 123456.');
+    if (a !== b) return show($('pwMsg'), 'Hai lần nhập mật khẩu không khớp.');
+    $('pwBtn').disabled = true; show($('pwMsg'), '');
+    api({ action: 'changePassword', token: state.token, newPassword: a }).then(function (r) {
+      $('pwBtn').disabled = false;
+      if (!r.ok) { if (r.relogin) return backToLogin(r.error); return show($('pwMsg'), r.error); }
+      $('pw1').value = $('pw2').value = '';
+      $('stepPw').hidden = true; startVote(r);
+    });
+  });
+
+  function backToLogin(msg) {
+    state.token = ''; $('modal').hidden = true; $('bar').hidden = true;
+    $('stepPw').hidden = true; $('stepVote').hidden = true; $('stepLogin').hidden = false;
+    show($('loginMsg'), msg); window.scrollTo(0, 0);
+  }
+
+  function startVote(r) {
+    state.cats = r.categories.map(function (c) { return { name: c.name, nominees: shuffle(c.nominees.slice()) }; });
+    state.cats.forEach(function (c) { state.picks[c.name] = []; });
+    $('who').textContent = r.name; $('whoTeam').textContent = r.team;
+    $('stepVote').hidden = false; $('bar').hidden = false;
+    render(); window.scrollTo(0, 0);
+  }
 
   function render() {
     var box = $('cats'); box.innerHTML = '';
@@ -228,9 +286,9 @@
 
   $('sendBtn').addEventListener('click', function () {
     $('sendBtn').disabled = true; $('sendBtn').textContent = 'Đang gửi…';
-    api({ action: 'vote', code: state.code, picks: state.picks }).then(function (r) {
+    api({ action: 'vote', token: state.token, picks: state.picks }).then(function (r) {
       $('sendBtn').disabled = false; $('sendBtn').textContent = 'Gửi phiếu';
-      if (!r.ok) return show($('sendMsg'), r.error);
+      if (!r.ok) { if (r.relogin) return backToLogin(r.error); return show($('sendMsg'), r.error); }
       $('modal').hidden = true; $('stepVote').hidden = true; $('bar').hidden = true; $('stepDone').hidden = false;
       window.scrollTo(0, 0);
     });
