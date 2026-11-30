@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bình chọn OPPO Award 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --bg: #f4f6f5; --card: #ffffff; --ink: #17211c; --muted: #5d6b64; --line: #dfe5e2;
+    --accent: #0a8a55; --accent-ink: #ffffff; --accent-soft: #e3f3ec; --danger: #c0392b; --danger-soft: #fdecea;
+    --r1: #c9971c; --r2: #7d8a93; --r3: #a8643a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1412; --card: #19201d; --ink: #e8eeeb; --muted: #9aa8a1; --line: #2a3430;
+      --accent: #2fb67a; --accent-ink: #06130d; --accent-soft: #163327; --danger: #ff7b6b; --danger-soft: #3a1d19;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 120px; }
+  header.top { text-align: center; padding: 18px 0 8px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: 26px; margin: 4px 0 6px; line-height: 1.2; }
+  .sub { color: var(--muted); margin: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 16px; }
+  label { font-weight: 600; display: block; margin-bottom: 8px; }
+  input[type=text] { width: 100%; font-size: 22px; letter-spacing: .25em; text-transform: uppercase; text-align: center; padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+  input[type=text]:focus { outline: none; border-color: var(--accent); }
+  .btn { display: block; width: 100%; border: 0; border-radius: 10px; padding: 14px 16px; font-size: 17px; font-weight: 700; background: var(--accent); color: var(--accent-ink); cursor: pointer; margin-top: 14px; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .rules { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .rules li { margin: 4px 0; }
+  .msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--danger-soft); color: var(--danger); font-size: 15px; }
+  .hello { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hello b { font-size: 18px; }
+  .pill { font-size: 13px; padding: 3px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .cat h2 { font-size: 19px; margin: 0 0 2px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .cat .count { font-size: 14px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .cat .count.done { color: var(--accent); }
+  .hint { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .opt { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; padding: 12px; margin-top: 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; min-height: 56px; }
+  .opt.on { border-color: var(--accent); background: var(--accent-soft); }
+  .opt .rank { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 1.5px dashed var(--line); display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; }
+  .opt.on .rank { border: 0; }
+  .rank.r1 { background: var(--r1); } .rank.r2 { background: var(--r2); } .rank.r3 { background: var(--r3); }
+  .opt .nm { font-weight: 600; display: block; }
+  .opt .tm { font-size: 13px; color: var(--muted); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .bar .in { max-width: 640px; margin: 0 auto; }
+  .bar .btn { margin-top: 0; }
+  .sum { margin: 0; padding: 0; list-style: none; }
+  .sum li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .sum li:last-child { border-bottom: 0; }
+  .sum .c { font-weight: 700; }
+  .sum .p { color: var(--muted); font-size: 15px; }
+  .center { text-align: center; }
+  .big { font-size: 56px; line-height: 1; }
+  .demo { background: #fff4d6; color: #6b4e00; text-align: center; font-size: 13px; padding: 6px; font-weight: 600; }
+  [hidden] { display: none !important; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: grid; place-items: end center; padding: 16px; z-index: 10; }
+  .modal .card { width: 100%; max-width: 600px; max-height: 85vh; overflow: auto; margin: 0; }
+  @media (min-width: 600px) { .modal { place-items: center; } }
+</style>
+</head>
+<body>
+<div id="demoBanner" class="demo" hidden>CHẾ ĐỘ DEMO – dữ liệu giả, phiếu không được lưu</div>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">OPPO Award 2026</div>
+    <h1>Bình chọn đề cử</h1>
+    <p class="sub">Phiếu kín · mỗi người bầu 1 lần</p>
+  </header>
+
+  <!-- Bước 1: nhập mã -->
+  <section id="stepLogin">
+    <form class="card" id="loginForm" autocomplete="off">
+      <label for="code">Mã bầu của bạn</label>
+      <input id="code" type="text" inputmode="text" maxlength="12" placeholder="VD: K7M2QX" autocapitalize="characters" spellcheck="false">
+      <button class="btn" id="loginBtn" type="submit">Vào bình chọn</button>
+      <div class="msg" id="loginMsg" hidden></div>
+    </form>
+    <div class="card">
+      <ul class="rules">
+        <li>Có 4 hạng mục. Mỗi hạng mục chọn <b>đúng 3 người</b> theo thứ tự: Hạng 1 = 3 điểm, Hạng 2 = 2 điểm, Hạng 3 = 1 điểm.</li>
+        <li>Đề cử của team bạn sẽ không hiện ra: bạn chỉ bầu cho người của team khác.</li>
+        <li>Phiếu được bảo mật. Không ai được ép hay nhắc bạn bầu cho ai.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Bước 2: chọn -->
+  <section id="stepVote" hidden>
+    <div class="card hello">
+      <div>Xin chào <b id="who"></b></div>
+      <span class="pill" id="whoTeam"></span>
+    </div>
+    <div id="cats"></div>
+  </section>
+
+  <!-- Bước 3: xong -->
+  <section id="stepDone" hidden>
+    <div class="card center">
+      <div class="big">✓</div>
+      <h2>Cảm ơn bạn đã bình chọn!</h2>
+      <p class="sub">Phiếu của bạn đã được ghi nhận. Kết quả sẽ công bố tại lễ trao giải.</p>
+    </div>
+  </section>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="in"><button class="btn" id="reviewBtn" disabled>Xem lại & gửi phiếu</button></div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="card">
+    <h2 style="margin-top:0">Xác nhận phiếu bầu</h2>
+    <ul class="sum" id="summary"></ul>
+    <div class="msg" id="sendMsg" hidden></div>
+    <button class="btn" id="sendBtn">Gửi phiếu</button>
+    <button class="btn ghost" id="backBtn">Quay lại sửa</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var API = (window.VOTE_API_URL || '').trim();
+  var DEMO = !API || /[?&]demo=1/.test(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { code: '', cats: [], picks: {}, need: 3 };
+
+  if (DEMO) $('demoBanner').hidden = false;
+
+  function demoApi(p) {
+    var teams = ['Team A', 'Team B', 'Team C', 'Team D', 'Team E', 'Team F'];
+    var cats = ['Best Seller', 'Chiến binh Reno', 'Ngôi sao tăng trưởng', 'Tân binh xuất sắc'];
+    return new Promise(function (res) {
+      setTimeout(function () {
+        if (p.action === 'login') {
+          if (p.code !== 'DEMO01') return res({ ok: false, error: 'Mã bầu không đúng. (Demo: dùng mã DEMO01)' });
+          res({ ok: true, name: 'Người dùng thử', team: 'Team A', picks: 3, categories: cats.map(function (c, i) {
+            return { name: c, nominees: teams.slice(1).map(function (t, j) { return { name: 'Đề cử ' + (i + 1) + '.' + (j + 1), team: t }; }) };
+          }) });
+        } else res({ ok: true });
+      }, 400);
+    });
+  }
+
+  function api(payload) {
+    if (DEMO) return demoApi(payload);
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, error: 'Không kết nối được máy chủ. Kiểm tra mạng và thử lại.' }; });
+  }
+
+  function show(el, text) { el.textContent = text; el.hidden = !text; }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = $('code').value.replace(/\s+/g, '').toUpperCase();
+    if (!code) return show($('loginMsg'), 'Vui lòng nhập mã bầu.');
+    $('loginBtn').disabled = true; $('loginBtn').textContent = 'Đang kiểm tra…'; show($('loginMsg'), '');
+    api({ action: 'login', code: code }).then(function (r) {
+      $('loginBtn').disabled = false; $('loginBtn').textContent = 'Vào bình chọn';
+      if (!r.ok) return show($('loginMsg'), r.error);
+      state.code = code; state.need = r.picks || 3;
+      state.cats = r.categories.map(function (c) { return { name: c.name, nominees: shuffle(c.nominees.slice()) }; });
+      state.cats.forEach(function (c) { state.picks[c.name] = []; });
+      $('who').textContent = r.name; $('whoTeam').textContent = r.team;
+      $('stepLogin').hidden = true; $('stepVote').hidden = false; $('bar').hidden = false;
+      render(); window.scrollTo(0, 0);
+    });
+  });
+
+  function render() {
+    var box = $('cats'); box.innerHTML = '';
+    state.cats.forEach(function (c) {
+      var sel = state.picks[c.name];
+      var card = document.createElement('div'); card.className = 'card cat';
+      var h = document.createElement('h2'); h.textContent = c.name;
+      var cnt = document.createElement('span'); cnt.className = 'count' + (sel.length === state.need ? ' done' : '');
+      cnt.textContent = sel.length + '/' + state.need; h.appendChild(cnt); card.appendChild(h);
+      var hint = document.createElement('p'); hint.className = 'hint';
+      hint.textContent = 'Chạm lần lượt: người đầu tiên là Hạng 1. Chạm lại để bỏ chọn.'; card.appendChild(hint);
+      c.nominees.forEach(function (n) {
+        var idx = sel.indexOf(n.name);
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (idx >= 0 ? ' on' : '');
+        b.setAttribute('aria-pressed', idx >= 0);
+        var rk = document.createElement('span'); rk.className = 'rank' + (idx >= 0 ? ' r' + (idx + 1) : ''); rk.textContent = idx >= 0 ? idx + 1 : '';
+        var tx = document.createElement('span');
+        var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = n.name;
+        var tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = n.team;
+        tx.appendChild(nm); tx.appendChild(tm); b.appendChild(rk); b.appendChild(tx);
+        b.addEventListener('click', function () {
+          var i = sel.indexOf(n.name);
+          if (i >= 0) sel.splice(i, 1); else if (sel.length < state.need) sel.push(n.name); else return;
+          render();
+        });
+        card.appendChild(b);
+      });
+      box.appendChild(card);
+    });
+    var done = state.cats.filter(function (c) { return state.picks[c.name].length === state.need; }).length;
+    $('reviewBtn').disabled = done < state.cats.length;
+    $('reviewBtn').textContent = done < state.cats.length ? 'Đã chọn xong ' + done + '/' + state.cats.length + ' hạng mục' : 'Xem lại & gửi phiếu';
+  }
+
+  $('reviewBtn').addEventListener('click', function () {
+    var ul = $('summary'); ul.innerHTML = '';
+    state.cats.forEach(function (c) {
+      var li = document.createElement('li');
+      var t = document.createElement('div'); t.className = 'c'; t.textContent = c.name;
+      var p = document.createElement('div'); p.className = 'p';
+      p.textContent = state.picks[c.name].map(function (n, i) { return (i + 1) + '. ' + n; }).join('   ');
+      li.appendChild(t); li.appendChild(p); ul.appendChild(li);
+    });
+    show($('sendMsg'), ''); $('modal').hidden = false;
+  });
+  $('backBtn').addEventListener('click', function () { $('modal').hidden = true; });
+
+  $('sendBtn').addEventListener('click', function () {
+    $('sendBtn').disabled = true; $('sendBtn').textContent = 'Đang gửi…';
+    api({ action: 'vote', code: state.code, picks: state.picks }).then(function (r) {
+      $('sendBtn').disabled = false; $('sendBtn').textContent = 'Gửi phiếu';
+      if (!r.ok) return show($('sendMsg'), r.error);
+      $('modal').hidden = true; $('stepVote').hidden = true; $('bar').hidden = true; $('stepDone').hidden = false;
+      window.scrollTo(0, 0);
+    });
+  });
+})();
+</script>
+</body>
+</html>
