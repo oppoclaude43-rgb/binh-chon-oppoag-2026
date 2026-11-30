@@ -8,7 +8,7 @@ var SHEET_NOMS = 'Đề cử';
 var SHEET_VOTES = 'Phiếu';
 var SHEET_CFG = 'Cài đặt';
 var CATS = ['Best Seller', 'Chiến binh Reno', 'Ngôi sao tăng trưởng', 'Tân binh xuất sắc'];
-var PICKS = 3;
+var PICKS = 1; // mỗi hạng mục bầu đúng 1 người
 
 function doGet() {
   return json_({ ok: true, service: 'OPPO Award voting' });
@@ -90,7 +90,8 @@ function validate_(team, picks) {
   var flat = [];
   ballot.forEach(function (cat) {
     var arr = picks && picks[cat.name];
-    if (!Array.isArray(arr) || arr.length !== PICKS) throw new Error('Hạng mục "' + cat.name + '" phải chọn đủ ' + PICKS + ' người.');
+    if (typeof arr === 'string') arr = [arr];
+    if (!Array.isArray(arr) || arr.length !== PICKS) throw new Error('Hạng mục "' + cat.name + '" phải chọn đúng ' + PICKS + ' người.');
     var allowed = cat.nominees.map(function (n) { return n.name; });
     var seen = {};
     arr.forEach(function (n) {

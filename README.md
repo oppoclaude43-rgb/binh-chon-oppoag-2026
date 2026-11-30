@@ -5,7 +5,7 @@ Repo này **không chứa** tên đề cử, mã bầu hay số liệu: tất c�
 
 Luật áp dụng (máy chủ tự kiểm tra):
 - Mỗi mã bầu dùng được 1 lần.
-- Mỗi hạng mục chọn đúng 3 người khác nhau (3-2-1 điểm).
+- 4 hạng mục = 4 phiếu: mỗi hạng mục bầu đúng 1 người, không bỏ trống.
 - Không thấy và không bầu được cho đề cử của team mình.
 - Thứ tự đề cử hiển thị được xáo ngẫu nhiên cho từng người, để không ai được lợi vì đứng đầu danh sách.
 - BTC đóng hoặc mở cổng ở tab `Cài đặt`.
@@ -35,5 +35,5 @@ Sau 1–2 phút web có địa chỉ `https://<tài-khoản>.github.io/<tên-rep
 - PG mất mã: BTC tra lại trong tab `Cử tri`. Lộ mã: đổi mã mới trong ô đó, nếu người đó chưa bầu.
 
 ## 5. Chốt phiếu
-Đổi `Cài đặt > Trạng thái` thành `ĐÓNG`. Copy toàn bộ dữ liệu tab `Phiếu` (từ dòng 2, cột A–P), rồi dán vào sheet **Phiếu PG**, ô A4, của file `OPPO_Award_4_giai_co_che_binh_chon.xlsx`.
+Đổi `Cài đặt > Trạng thái` thành `ĐÓNG`. Copy toàn bộ dữ liệu tab `Phiếu` (từ dòng 2, cột A–H), rồi dán vào sheet **Phiếu PG**, ô A4, của file `OPPO_Award_4_giai_co_che_binh_chon.xlsx`.
 Thứ tự cột hai bên giống nhau. Sheet **Bảng điểm** sẽ tự tính kết quả.

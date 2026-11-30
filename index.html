@@ -45,7 +45,7 @@
   .opt.on { border-color: var(--accent); background: var(--accent-soft); }
   .opt .rank { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 1.5px dashed var(--line); display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff; }
   .opt.on .rank { border: 0; }
-  .rank.r1 { background: var(--r1); } .rank.r2 { background: var(--r2); } .rank.r3 { background: var(--r3); }
+  .rank.r1 { background: var(--accent); } .rank.r2 { background: var(--r2); } .rank.r3 { background: var(--r3); }
   .opt .nm { font-weight: 600; display: block; }
   .opt .tm { font-size: 13px; color: var(--muted); }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
@@ -71,7 +71,7 @@
   <header class="top">
     <div class="eyebrow">OPPO Award 2026</div>
     <h1>Bình chọn đề cử</h1>
-    <p class="sub">Phiếu kín · mỗi người bầu 1 lần</p>
+    <p class="sub">Phiếu kín · 4 hạng mục · mỗi hạng mục 1 phiếu</p>
   </header>
 
   <!-- Bước 1: nhập mã -->
@@ -84,7 +84,7 @@
     </form>
     <div class="card">
       <ul class="rules">
-        <li>Có 4 hạng mục. Mỗi hạng mục chọn <b>đúng 3 người</b> theo thứ tự: Hạng 1 = 3 điểm, Hạng 2 = 2 điểm, Hạng 3 = 1 điểm.</li>
+        <li>Có 4 hạng mục, mỗi hạng mục bạn có <b>1 phiếu</b>: chọn <b>1 người</b> bạn thấy xứng đáng nhất.</li>
         <li>Đề cử của team bạn sẽ không hiện ra: bạn chỉ bầu cho người của team khác.</li>
         <li>Phiếu được bảo mật. Không ai được ép hay nhắc bạn bầu cho ai.</li>
       </ul>
@@ -130,7 +130,7 @@
   var API = (window.VOTE_API_URL || '').trim();
   var DEMO = !API || /[?&]demo=1/.test(location.search);
   var $ = function (id) { return document.getElementById(id); };
-  var state = { code: '', cats: [], picks: {}, need: 3 };
+  var state = { code: '', cats: [], picks: {}, need: 1 };
 
   if (DEMO) $('demoBanner').hidden = false;
 
@@ -141,7 +141,7 @@
       setTimeout(function () {
         if (p.action === 'login') {
           if (p.code !== 'DEMO01') return res({ ok: false, error: 'Mã bầu không đúng. (Demo: dùng mã DEMO01)' });
-          res({ ok: true, name: 'Người dùng thử', team: 'Team A', picks: 3, categories: cats.map(function (c, i) {
+          res({ ok: true, name: 'Người dùng thử', team: 'Team A', picks: 1, categories: cats.map(function (c, i) {
             return { name: c, nominees: teams.slice(1).map(function (t, j) { return { name: 'Đề cử ' + (i + 1) + '.' + (j + 1), team: t }; }) };
           }) });
         } else res({ ok: true });
@@ -171,7 +171,7 @@
     api({ action: 'login', code: code }).then(function (r) {
       $('loginBtn').disabled = false; $('loginBtn').textContent = 'Vào bình chọn';
       if (!r.ok) return show($('loginMsg'), r.error);
-      state.code = code; state.need = r.picks || 3;
+      state.code = code; state.need = r.picks || 1;
       state.cats = r.categories.map(function (c) { return { name: c.name, nominees: shuffle(c.nominees.slice()) }; });
       state.cats.forEach(function (c) { state.picks[c.name] = []; });
       $('who').textContent = r.name; $('whoTeam').textContent = r.team;
@@ -187,21 +187,21 @@
       var card = document.createElement('div'); card.className = 'card cat';
       var h = document.createElement('h2'); h.textContent = c.name;
       var cnt = document.createElement('span'); cnt.className = 'count' + (sel.length === state.need ? ' done' : '');
-      cnt.textContent = sel.length + '/' + state.need; h.appendChild(cnt); card.appendChild(h);
+      cnt.textContent = sel.length === state.need ? 'Đã chọn' : 'Chưa chọn'; h.appendChild(cnt); card.appendChild(h);
       var hint = document.createElement('p'); hint.className = 'hint';
-      hint.textContent = 'Chạm lần lượt: người đầu tiên là Hạng 1. Chạm lại để bỏ chọn.'; card.appendChild(hint);
+      hint.textContent = 'Chạm để chọn 1 người. Chạm người khác để đổi.'; card.appendChild(hint);
       c.nominees.forEach(function (n) {
         var idx = sel.indexOf(n.name);
         var b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (idx >= 0 ? ' on' : '');
         b.setAttribute('aria-pressed', idx >= 0);
-        var rk = document.createElement('span'); rk.className = 'rank' + (idx >= 0 ? ' r' + (idx + 1) : ''); rk.textContent = idx >= 0 ? idx + 1 : '';
+        var rk = document.createElement('span'); rk.className = 'rank' + (idx >= 0 ? ' r1' : ''); rk.textContent = idx >= 0 ? (state.need === 1 ? '✓' : idx + 1) : '';
         var tx = document.createElement('span');
         var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = n.name;
         var tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = n.team;
         tx.appendChild(nm); tx.appendChild(tm); b.appendChild(rk); b.appendChild(tx);
         b.addEventListener('click', function () {
           var i = sel.indexOf(n.name);
-          if (i >= 0) sel.splice(i, 1); else if (sel.length < state.need) sel.push(n.name); else return;
+          if (i >= 0) sel.splice(i, 1); else if (state.need === 1) { sel.length = 0; sel.push(n.name); } else if (sel.length < state.need) sel.push(n.name); else return;
           render();
         });
         card.appendChild(b);
@@ -219,7 +219,7 @@
       var li = document.createElement('li');
       var t = document.createElement('div'); t.className = 'c'; t.textContent = c.name;
       var p = document.createElement('div'); p.className = 'p';
-      p.textContent = state.picks[c.name].map(function (n, i) { return (i + 1) + '. ' + n; }).join('   ');
+      p.textContent = state.picks[c.name].join(', ');
       li.appendChild(t); li.appendChild(p); ul.appendChild(li);
     });
     show($('sendMsg'), ''); $('modal').hidden = false;
