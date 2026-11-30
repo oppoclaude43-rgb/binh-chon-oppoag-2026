@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bình chọn OPPO Award 2026</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg-top: #0c6a43; --bg-mid: #05442b; --bg-deep: #021c12;
@@ -18,7 +20,7 @@
   html { background: var(--bg-deep); }
   body {
     margin: 0; color: var(--ink); min-height: 100vh;
-    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%;
+    font: 16px/1.5 "Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif; -webkit-text-size-adjust: 100%;
     background:
       radial-gradient(900px 520px at 50% -8%, rgba(46, 204, 113, .28), transparent 65%),
       linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 38%, var(--bg-deep) 100%) fixed;
@@ -40,9 +42,9 @@
   .spark { position: absolute; width: 14px; height: 14px; background: #fff8dc; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: twinkle 2.4s ease-in-out infinite; }
   .spark.s1 { top: 18px; left: 14px; } .spark.s2 { top: 6px; right: 22px; width: 10px; height: 10px; animation-delay: .8s; }
   .spark.s3 { bottom: 34px; right: 6px; width: 12px; height: 12px; animation-delay: 1.5s; } .spark.s4 { bottom: 48px; left: 2px; width: 8px; height: 8px; animation-delay: 2s; }
-  .eyebrow { font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+  .eyebrow { font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
   h1 {
-    font-size: 30px; margin: 2px 0 4px; line-height: 1.2; font-weight: 800;
+    font-size: 30px; margin: 2px 0 4px; line-height: 1.2; font-weight: 700;
     background: linear-gradient(180deg, #fffbe6 0%, #ffe082 55%, #e0a50f 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
     text-shadow: 0 0 24px rgba(255, 213, 79, .25);
   }
@@ -68,8 +70,9 @@
   input.in::placeholder { color: rgba(255,255,255,.38); }
   input.in:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,213,79,.18); }
   .note { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  button, input { font-family: inherit; }
   .btn {
-    display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 14px;
+    display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 14px;
     color: var(--gold-ink); background: linear-gradient(180deg, #ffe58a 0%, var(--gold) 45%, var(--gold-deep) 100%);
     box-shadow: 0 6px 18px rgba(224,165,15,.35), inset 0 1px 0 rgba(255,255,255,.6);
   }
@@ -98,7 +101,7 @@
   }
   .opt:hover { border-color: rgba(255,213,79,.45); }
   .opt.on { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 1px var(--gold), 0 0 22px rgba(255,213,79,.25); }
-  .opt .rank { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.3); display: grid; place-items: center; font-weight: 900; font-size: 16px; color: var(--gold-ink); }
+  .opt .rank { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.3); display: grid; place-items: center; font-weight: 700; font-size: 16px; color: var(--gold-ink); }
   .opt.on .rank { border: 0; background: linear-gradient(180deg, #ffe58a, var(--gold-deep)); animation: pop .25s ease-out; }
   .opt .nm { font-weight: 700; display: block; font-size: 17px; }
   .opt .tm { font-size: 13px; color: var(--muted); }
