@@ -70,7 +70,7 @@
 </style>
 </head>
 <body>
-<div id="demoBanner" class="demo" hidden>CHẾ ĐỘ DEMO – dữ liệu giả, phiếu không được lưu</div>
+<div id="demoBanner" class="demo" hidden>CHẾ ĐỘ DEMO – nhập MSNV bất kỳ, mật khẩu 123456 · dữ liệu giả, phiếu không được lưu</div>
 <div class="wrap">
   <header class="top">
     <div class="eyebrow">OPPO Award 2026</div>
@@ -171,8 +171,9 @@
           return { name: c, nominees: teams.slice(1).map(function (t, j) { return { name: 'Đề cử ' + (i + 1) + '.' + (j + 1), team: t }; }) };
         }) };
         if (p.action === 'login') {
-          if (String(p.msnv).toUpperCase() !== 'DEMO' || p.password !== '123456') return res({ ok: false, error: 'MSNV hoặc mật khẩu không đúng. (Demo: MSNV DEMO, mật khẩu 123456)' });
-          res({ ok: true, token: 'demo', mustChange: true, name: 'Người dùng thử', team: 'Team A' });
+          if (String(p.password).trim() !== '123456') return res({ ok: false, error: 'Sai mật khẩu. Ở chế độ demo, nhập MSNV bất kỳ và mật khẩu 123456.' });
+          ballot.name = 'Người dùng thử (MSNV ' + p.msnv + ')';
+          res({ ok: true, token: 'demo', mustChange: true, name: ballot.name, team: 'Team A' });
         } else if (p.action === 'changePassword') res(ballot);
         else res({ ok: true });
       }, 400);

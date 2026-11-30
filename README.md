@@ -31,7 +31,7 @@ Repo này **không chứa** MSNV, tên đề cử hay số liệu: tất cả n�
 
 ## 2. Gắn URL vào web
 Mở `config.js`, dán URL vào `window.VOTE_API_URL = '...'`, rồi commit và push.
-Khi để trống, web chạy **chế độ DEMO** (MSNV `DEMO`, mật khẩu `123456`, dữ liệu giả).
+Khi để trống, web chạy **chế độ DEMO** (MSNV bất kỳ, mật khẩu `123456`, dữ liệu giả).
 
 ## 3. Bật GitHub Pages
 Vào repo trên GitHub, chọn **Settings > Pages > Source: Deploy from a branch > main / (root)**, rồi Save.
