@@ -56,6 +56,7 @@ function cfg_() {
   rows.forEach(function (r) { c[str_(r[0])] = r[1]; });
   return {
     open: str_(c['Trạng thái']).toUpperCase() === 'MỞ',
+    start: c['Mở lúc'],
     end: c['Đóng lúc'],
     defaultPw: str_(c['Mật khẩu mặc định']) || '123456',
     forceChange: str_(c['Bắt đổi mật khẩu lần đầu']).toUpperCase() !== 'KHÔNG'
@@ -64,6 +65,7 @@ function cfg_() {
 
 function closedReason_(c) {
   if (!c.open) return 'Cổng bình chọn đang đóng.';
+  if (Object.prototype.toString.call(c.start) === '[object Date]' && new Date() < c.start) return 'Cổng bình chọn sẽ mở lúc ' + fmtTime_(c.start) + '.';
   if (Object.prototype.toString.call(c.end) === '[object Date]' && new Date() > c.end) return 'Cổng bình chọn đã hết hạn.';
   return null;
 }
