@@ -53,20 +53,31 @@ function teamKey_(s) { return str_(s).toLowerCase().replace(/^team\s+/, '').repl
 function cfg_() {
   var rows = sheet_(SHEET_CFG).getDataRange().getValues();
   var c = {};
-  rows.forEach(function (r) { c[str_(r[0])] = r[1]; });
+  rows.forEach(function (r) { c[key_(r[0])] = r[1]; });
   return {
-    open: str_(c['Trạng thái']).toUpperCase() === 'MỞ',
-    start: c['Mở lúc'],
-    end: c['Đóng lúc'],
-    defaultPw: str_(c['Mật khẩu mặc định']) || '123456',
-    forceChange: str_(c['Bắt đổi mật khẩu lần đầu']).toUpperCase() !== 'KHÔNG'
+    open: key_(c['trạng thái']) === 'mở',
+    start: toDate_(c['mở lúc']),
+    end: toDate_(c['đóng lúc']),
+    defaultPw: str_(c['mật khẩu mặc định']) || '123456',
+    forceChange: key_(c['bắt đổi mật khẩu lần đầu']) !== 'không'
   };
+}
+
+/** Chuẩn hóa chữ tiếng Việt (gõ Unicode dựng sẵn hay tổ hợp đều khớp), bỏ hoa/thường, khoảng trắng thừa. */
+function key_(s) { return str_(s).normalize('NFC').toLowerCase().replace(/\s+/g, ' '); }
+
+/** Nhận ô ngày giờ, hoặc chữ dạng "03/12/2026 00:00" (hiểu theo giờ Việt Nam). */
+function toDate_(v) {
+  if (Object.prototype.toString.call(v) === '[object Date]') return isNaN(v) ? null : v;
+  var m = str_(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);
+  if (!m) return null;
+  return new Date(Date.UTC(+m[3], +m[2] - 1, +m[1], (+m[4] || 0) - 7, +m[5] || 0));
 }
 
 function closedReason_(c) {
   if (!c.open) return 'Cổng bình chọn đang đóng.';
-  if (Object.prototype.toString.call(c.start) === '[object Date]' && new Date() < c.start) return 'Cổng bình chọn sẽ mở lúc ' + fmtTime_(c.start) + '.';
-  if (Object.prototype.toString.call(c.end) === '[object Date]' && new Date() > c.end) return 'Cổng bình chọn đã hết hạn.';
+  if (c.start && new Date() < c.start) return 'Cổng bình chọn sẽ mở lúc ' + fmtTime_(c.start) + '.';
+  if (c.end && new Date() > c.end) return 'Cổng bình chọn đã hết hạn.';
   return null;
 }
 
